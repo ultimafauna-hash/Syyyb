@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 140" width="450" height="140">
+  <!-- Symbol / Emblem -->
+  <g transform="translate(10, 5)">
+    <!-- Mountain/Quarry Triangle Background -->
+    <path d="M 60 15 L 115 105 L 5 105 Z" fill="#F5B800" />
+    <path d="M 60 15 L 115 105 L 60 105 Z" fill="#D99E00" opacity="0.3" />
+    <!-- Excavator Arm Silhouette inside triangle -->
+    <path d="M 30 95 L 45 65 L 75 45 L 85 60 L 62 75 L 50 95 Z" fill="#0D6B30" />
+    <path d="M 75 45 L 90 40 L 98 52 L 85 60 Z" fill="#0A5024" />
+    <polygon points="98,52 108,50 105,62 95,60" fill="#F5B800" stroke="#0D6B30" stroke-width="2"/>
+    <!-- Base stripe -->
+    <rect x="5" y="105" width="110" height="10" rx="2" fill="#0D6B30" />
+  </g>
+
+  <!-- Typography -->
+  <g transform="translate(140, 30)">
+    <!-- Main SYA Text -->
+    <text x="0" y="45" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-size="52" letter-spacing="2">
+      <tspan fill="#0D6B30">S</tspan><tspan fill="#0D6B30">Y</tspan><tspan fill="#F5B800">A</tspan>
+    </text>
+    
+    <!-- Subtitle CARRIÈRES & MINES -->
+    <text x="0" y="70" font-family="'Montserrat', 'Arial', sans-serif" font-weight="800" font-size="18" fill="#0D6B30" letter-spacing="1.2">
+      CARRIÈRES &amp; MINES
+    </text>
+    
+    <!-- Slogan EXTRAIRE AUJOURD'HUI, CONSTRUIRE DEMAIN -->
+    <text x="0" y="88" font-family="'Arial', sans-serif" font-weight="600" font-size="9" fill="#555555" letter-spacing="0.8">
+      EXTRAIRE AUJOURD'HUI, CONSTRUIRE DEMAIN
+    </text>
+  </g>
+</svg>

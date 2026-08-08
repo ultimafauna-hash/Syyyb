@@ -1,0 +1,54 @@
+==========================================================================
+SYA CARRIÈRES ET MINES - INSTRUCTIONS DE DÉPLOIEMENT SUR HOSTINGER (public_html)
+==========================================================================
+
+Ce site web institutionnel pour SYA CARRIÈRES ET MINES est conçu exclusivement 
+avec HTML5, CSS3 et JavaScript vanilla. Il ne nécessite AUCUNE compilation, 
+aucun serveur Node.js et aucun outil de build.
+
+--------------------------------------------------------------------------
+ÉTAPES DE TÉLÉVERSEMENT SUR HOSTINGER :
+--------------------------------------------------------------------------
+
+1. Connectez-vous à votre panneau de contrôle Hostinger (hPanel).
+2. Allez dans "Gestionnaire de fichiers" (File Manager) de votre nom de domaine.
+3. Ouvrez le dossier `public_html`.
+4. Téléversez l'ensemble des fichiers et dossiers ci-dessous directement dans `public_html` :
+
+   public_html/
+   ├── index.html
+   ├── style.css
+   ├── script.js
+   ├── images/
+   │   ├── logo.svg (ou logo.png)
+   │   ├── hero.svg
+   │   ├── activity-1.svg
+   │   ├── activity-2.svg
+   │   ├── activity-3.svg
+   │   ├── activity-4.svg
+   │   ├── environment.svg
+   │   ├── news-1.svg
+   │   ├── news-2.svg
+   │   └── news-3.svg
+   └── pages/
+       ├── a-propos.html
+       ├── activites.html
+       ├── engagements.html
+       ├── actualites.html
+       ├── article-1.html
+       ├── article-2.html
+       ├── article-3.html
+       ├── carrieres.html
+       └── contact.html
+
+5. Une fois les fichiers déposés, accédez à votre domaine (ex: https://votre-domaine.com). 
+   Le site fonctionne immédiatement.
+
+--------------------------------------------------------------------------
+MODIFICATION DES NUMÉROS DE TÉLÉPHONE ET INFORMATIONS :
+--------------------------------------------------------------------------
+- Le numéro de téléphone de démonstration est `+226 70 00 00 00` avec le lien `tel:+22670000000`.
+- Pour le remplacer par le vrai numéro officiel de SYA :
+  1. Ouvrez `index.html` et les fichiers du dossier `pages/`.
+  2. Cherchez `+226 70 00 00 00` et remplacez-le par le vrai numéro.
+  3. Cherchez `tel:+22670000000` et mettez à jour le lien téléphonique cliquable.

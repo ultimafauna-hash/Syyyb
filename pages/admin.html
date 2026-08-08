@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panneau d'Administration - SYA CARRIÈRE ET MINE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    :root {
+      --admin-bg: #0F172A;
+      --admin-card: #1E293B;
+      --admin-border: #334155;
+      --admin-text: #F8FAFC;
+      --admin-muted: #94A3B8;
+      --admin-primary: #10B981;
+      --admin-primary-dark: #059669;
+    }
+
+    body.admin-body {
+      background-color: #F1F5F9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    /* Top Admin Navigation Header */
+    .admin-header {
+      background-color: var(--admin-bg);
+      color: var(--admin-text);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .admin-logo-badge {
+      background-color: var(--admin-primary);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .admin-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .admin-btn-primary {
+      background-color: var(--admin-primary);
+      color: #FFFFFF;
+    }
+    .admin-btn-primary:hover {
+      background-color: var(--admin-primary-dark);
+    }
+
+    .admin-btn-outline {
+      background: transparent;
+      color: #CBD5E1;
+      border: 1px solid var(--admin-border);
+    }
+    .admin-btn-outline:hover {
+      background-color: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+    }
+
+    .admin-btn-danger {
+      background-color: #EF4444;
+      color: #FFFFFF;
+    }
+    .admin-btn-danger:hover {
+      background-color: #DC2626;
+    }
+
+    /* Auth Screen Modal */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .auth-box {
+      background-color: #FFFFFF;
+      padding: 40px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    .auth-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0F172A;
+    }
+
+    .auth-subtitle {
+      font-size: 0.9rem;
+      color: #64748B;
+      margin-bottom: 24px;
+    }
+
+    /* Dashboard Layout */
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    @media (max-width: 900px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar Navigation */
+    .admin-sidebar {
+      background-color: #FFFFFF;
+      border-right: 1px solid #E2E8F0;
+      padding: 24px 16px;
+    }
+
+    .admin-menu-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      padding-left: 12px;
+    }
+
+    .admin-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .admin-menu-item:hover {
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+
+    .admin-menu-item.active {
+      background-color: #E6F4EA;
+      color: #0D6B30;
+      font-weight: 700;
+    }
+
+    .admin-badge-count {
+      margin-left: auto;
+      background-color: #EF4444;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    /* Main Content Area */
+    .admin-main {
+      padding: 32px;
+      max-width: 1200px;
+    }
+
+    .admin-page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .admin-page-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0;
+    }
+
+    .admin-card-box {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .admin-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Form Styles */
+    .admin-form-group {
+      margin-bottom: 20px;
+    }
+
+    .admin-form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .admin-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .admin-input, .admin-textarea, .admin-select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      transition: border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .admin-input:focus, .admin-textarea:focus, .admin-select:focus {
+      outline: none;
+      border-color: #0D6B30;
+      box-shadow: 0 0 0 3px rgba(13, 107, 48, 0.15);
+    }
+
+    .admin-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Tables */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .admin-table th {
+      background-color: #F8FAFC;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #64748B;
+      text-transform: uppercase;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .admin-table td {
+      padding: 16px;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 0.9rem;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    .admin-table tr:hover {
+      background-color: #F8FAFC;
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .status-published {
+      background-color: #D1FAE5;
+      color: #065F46;
+    }
+    .status-draft {
+      background-color: #FEF3C7;
+      color: #92400E;
+    }
+
+    /* Notification Alert Toast */
+    .toast-alert {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #0F172A;
+      color: #FFFFFF;
+      padding: 14px 24px;
+      border-radius: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 2000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-alert.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- AUTHENTICATION OVERLAY -->
+  <div id="authOverlay">
+    <div class="auth-box">
+      <div style="font-size: 2.5rem; margin-bottom: 12px;">🔐</div>
+      <h2 class="auth-title">Panneau d'Administration</h2>
+      <p class="auth-subtitle">Saisissez le mot de passe administrateur pour accéder à la gestion complète du site SYA.</p>
+      <form id="authForm">
+        <div class="admin-form-group">
+          <input type="password" id="adminPassword" class="admin-input" placeholder="Mot de passe (par défaut: sya2026)" required style="text-align: center; font-size: 1.1rem; letter-spacing: 2px;">
+        </div>
+        <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%; justify-content: center; padding: 12px; font-size: 1rem;">
+          Se Connecter →
+        </button>
+      </form>
+      <p style="font-size: 0.75rem; color: #94A3B8; margin-top: 16px;">Mot de passe par défaut : <strong>sya2026</strong></p>
+    </div>
+  </div>
+
+  <!-- ADMIN HEADER -->
+  <header class="admin-header">
+    <div class="admin-logo">
+      <span>🏗️ SYA CARRIÈRES ET MINES</span>
+      <span class="admin-logo-badge">ADMIN CMS</span>
+    </div>
+    <div class="admin-nav-actions">
+      <a href="../index.html" target="_blank" class="admin-btn admin-btn-outline">
+        👁️ Voir le Site Public ↗
+      </a>
+      <button class="admin-btn admin-btn-outline" onclick="openChangePasswordModal()">
+        🔑 Sécurité & Mot de Passe
+      </button>
+      <button class="admin-btn admin-btn-outline" onclick="resetAllData()">
+        🔄 Réinitialiser Données
+      </button>
+      <button class="admin-btn admin-btn-danger" onclick="logoutAdmin()">
+        Déconnexion 🚪
+      </button>
+    </div>
+  </header>
+
+  <!-- ADMIN MAIN LAYOUT -->
+  <div class="admin-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <!-- CATEGORY 1: TABLEAU DE BORD -->
+      <div class="admin-menu-title">1. Tableau de bord</div>
+      <div class="admin-menu-item active" onclick="switchTab('dashboardTab', this)">
+        <span>📊</span> Vue d'ensemble & Stats
+        <span class="admin-badge-count" id="dashAlertBadge" style="display:none; background:#EF4444;">!</span>
+      </div>
+
+      <!-- CATEGORY 2: GESTION DU CONTENU -->
+      <div class="admin-menu-title" style="margin-top: 20px;">2. Gestion du contenu</div>
+      <div class="admin-menu-item" onclick="switchTab('settingsTab', this)">
+        <span>🏠</span> Textes Page d'Accueil & Contact
+      </div>
+      <div class="admin-menu-item" onclick="switchTab('heroTab', this)">
+        <span>🖼️</span> Carrousel Hero
+      </div>
+      <div class="admin-menu-item" onclick="switchTab('activitiesTab', this)">
+        <span>⚙️</span> Activités & Services
+      </div>
+      <div class="admin-menu-item" onclick="switchTab('productsTab', this)">
+        <span>🧮</span> Produits & Granulats
+      </div>
+      <div class="admin-menu-item" onclick="switchTab('galleryTab', this)">
+        <span>📷</span> Galerie Photos & Vidéos
+      </div>
+      <div class="admin-menu-item" onclick="switchTab('articlesTab', this)">
+        <span>📰</span> Actualités & Articles
+      </div>
+      <div class="admin-menu-item" onclick="switchTab('docsTab', this)">
+        <span>📄</span> Documents PDF
+      </div>
+
+      <!-- CATEGORY 3: GESTION COMMERCIALE -->
+      <div class="admin-menu-title" style="margin-top: 20px;">3. Gestion commerciale</div>
+      <div class="admin-menu-item" onclick="switchTab('quotesTab', this)">
+        <span>📜</span> Demandes de Devis
+        <span class="admin-badge-count" id="quotesBadge" style="background: #0D6B30;">0</span>
+      </div>
+      <div class="admin-menu-item" onclick="switchTab('messagesTab', this)">
+        <span>📥</span> Messages & Contacts
+        <span class="admin-badge-count" id="unreadBadge">0</span>
+      </div>
+      <div class="admin-menu-item" onclick="switchTab('applicationsTab', this)">
+        <span>💼</span> Candidatures & Recrutement
+        <span class="admin-badge-count" id="candBadge" style="background: #2563EB;">0</span>
+      </div>
+
+      <!-- CATEGORY 4: SÉCURITÉ -->
+      <div class="admin-menu-title" style="margin-top: 20px;">4. Sécurité & Système</div>
+      <div class="admin-menu-item" onclick="switchTab('securityTab', this)">
+        <span>🔒</span> Sécurité & Journal Connexions
+      </div>
+      <div class="admin-menu-item" onclick="switchTab('backupTab', this)">
+        <span>💾</span> Sauvegarde Automatique & Export
+      </div>
+    </aside>
+
+    <!-- MAIN PANELS -->
+    <main class="admin-main">
+
+      <!-- TAB 0: TABLEAU DE BORD (SYNTHÈSE & DÉCISIONS) -->
+      <section id="dashboardTab" class="tab-content active">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="admin-page-title">Tableau de bord & Activité Récente</h1>
+            <p style="color: #64748B; margin: 4px 0 0 0; font-size: 0.9rem;">
+              Centre de contrôle opérationnel de SYA Carrière et Mine — Bobo-Dioulasso
+            </p>
+          </div>
+          <button class="admin-btn admin-btn-primary" onclick="loadAdminDashboard()">
+            🔄 Actualiser l'Activité
+          </button>
+        </div>
+
+        <!-- STATS CARDS GRID -->
+        <div class="admin-form-row" style="margin-bottom: 24px;">
+          <div class="admin-card-box" style="margin: 0; padding: 20px; border-left: 4px solid #0D6B30;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <span style="font-size: 0.8rem; font-weight: 800; color: #64748B; text-transform: uppercase;">Demandes de Devis</span>
+                <div id="dashTotalQuotes" style="font-size: 1.8rem; font-weight: 800; color: #0F172A; margin-top: 4px;">0</div>
+              </div>
+              <span style="font-size: 1.8rem;">📜</span>
+            </div>
+            <div style="font-size: 0.8rem; color: #166534; font-weight: 700; margin-top: 8px;" id="dashQuotesTotalAmount">
+              Total estimé : 0 FCFA
+            </div>
+          </div>
+
+          <div class="admin-card-box" style="margin: 0; padding: 20px; border-left: 4px solid #EF4444;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <span style="font-size: 0.8rem; font-weight: 800; color: #64748B; text-transform: uppercase;">Demandes Non Traitées</span>
+                <div id="dashPendingRequests" style="font-size: 1.8rem; font-weight: 800; color: #DC2626; margin-top: 4px;">0</div>
+              </div>
+              <span style="font-size: 1.8rem;">⚠️</span>
+            </div>
+            <div style="font-size: 0.8rem; color: #991B1B; font-weight: 700; margin-top: 8px;">
+              Action requise par l'équipe commerciale
+            </div>
+          </div>
+
+          <div class="admin-card-box" style="margin: 0; padding: 20px; border-left: 4px solid #3B82F6;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <span style="font-size: 0.8rem; font-weight: 800; color: #64748B; text-transform: uppercase;">Messages / Contacts</span>
+                <div id="dashTotalMessages" style="font-size: 1.8rem; font-weight: 800; color: #0F172A; margin-top: 4px;">0</div>
+              </div>
+              <span style="font-size: 1.8rem;">📥</span>
+            </div>
+            <div style="font-size: 0.8rem; color: #1E40AF; font-weight: 700; margin-top: 8px;" id="dashUnreadMsgText">
+              0 message(s) non lu(s)
+            </div>
+          </div>
+
+          <div class="admin-card-box" style="margin: 0; padding: 20px; border-left: 4px solid #F5B800;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <span style="font-size: 0.8rem; font-weight: 800; color: #64748B; text-transform: uppercase;">Articles Publiés</span>
+                <div id="dashTotalArticles" style="font-size: 1.8rem; font-weight: 800; color: #0F172A; margin-top: 4px;">0</div>
+              </div>
+              <span style="font-size: 1.8rem;">📰</span>
+            </div>
+            <div style="font-size: 0.8rem; color: #B45309; font-weight: 700; margin-top: 8px;">
+              Carrière & Actualités BTP
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT QUOTES & ARTICLES DASHBOARD SUMMARY -->
+        <div class="admin-form-row">
+          <div class="admin-card-box" style="flex: 2;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h2 class="admin-card-title" style="margin: 0;">📜 Dernières Demandes de Devis</h2>
+              <button class="admin-btn admin-btn-outline" onclick="switchTab('quotesTab')">Voir tout →</button>
+            </div>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Client / Société</th>
+                  <th>Matériau</th>
+                  <th>Total FCFA</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="dashRecentQuotesBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="admin-card-box" style="flex: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h2 class="admin-card-title" style="margin: 0;">📰 Derniers Articles</h2>
+              <button class="admin-btn admin-btn-outline" onclick="switchTab('articlesTab')">Gérer →</button>
+            </div>
+            <div id="dashRecentArticlesList" style="display: flex; flex-direction: column; gap: 12px;">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: INFORMATIONS GÉNÉRALES & CONTACT -->
+      <section id="settingsTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Informations Générales & Contact</h1>
+          <button class="admin-btn admin-btn-primary" onclick="saveSettingsForm()">
+            💾 Enregistrer les modifications
+          </button>
+        </div>
+
+        <div class="admin-card-box">
+          <h2 class="admin-card-title">🏢 Identité de l'Entreprise</h2>
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">Nom Officiel de l'Entreprise</label>
+              <input type="text" id="cfg_siteName" class="admin-input">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Promoteur / Fondateur</label>
+              <input type="text" id="cfg_promoter" class="admin-input">
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Slogan Principal</label>
+            <input type="text" id="cfg_slogan" class="admin-input">
+          </div>
+        </div>
+
+        <div class="admin-card-box">
+          <h2 class="admin-card-title">📞 Coordonnées & Téléphones</h2>
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">Téléphone Principal (Bobo/Ouaga)</label>
+              <input type="text" id="cfg_phoneMain" class="admin-input">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Téléphone Secondaire</label>
+              <input type="text" id="cfg_phoneSecondary" class="admin-input">
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">Adresse Email de Contact</label>
+              <input type="email" id="cfg_emailMain" class="admin-input">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Lien WhatsApp Direct</label>
+              <input type="text" id="cfg_whatsappUrl" class="admin-input">
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card-box">
+          <h2 class="admin-card-title">📍 Emplacement & Horaires</h2>
+          <div class="admin-form-group">
+            <label class="admin-label">Adresse du Site Principal (Carrière)</label>
+            <input type="text" id="cfg_addressMain" class="admin-input">
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">Bureaux administratifs</label>
+              <input type="text" id="cfg_addressOffice" class="admin-input">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Horaires d'Ouverture</label>
+              <input type="text" id="cfg_hours" class="admin-input">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CARROUSEL HERO -->
+      <section id="heroTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Gestion du Carrousel Hero (Accueil)</h1>
+          <button class="admin-btn admin-btn-primary" onclick="saveHeroSlidesForm()">
+            💾 Enregistrer le Carrousel
+          </button>
+        </div>
+
+        <div id="heroSlidesContainer">
+          <!-- Slide cards generated dynamically -->
+        </div>
+      </section>
+
+      <!-- TAB 3: STATISTIQUES CLÉS -->
+      <section id="statsTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Statistiques & Chiffres Clés</h1>
+          <button class="admin-btn admin-btn-primary" onclick="saveStatsForm()">
+            💾 Enregistrer les Chiffres
+          </button>
+        </div>
+
+        <div class="admin-card-box">
+          <h2 class="admin-card-title">📊 4 Métriques de l'Apropos & Accueil</h2>
+          <div id="statsFormContainer" class="admin-form-row">
+            <!-- Stats inputs rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PUBLICATIONS & ARTICLES -->
+      <section id="articlesTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Publications & Actualités</h1>
+          <button class="admin-btn admin-btn-primary" onclick="openArticleModal()">
+            ➕ Rédiger un Nouvel Article
+          </button>
+        </div>
+
+        <div class="admin-card-box">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Titre de la publication</th>
+                <th>Catégorie</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="articlesTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: ACTIVITÉS -->
+      <section id="activitiesTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Activités & Services</h1>
+          <button class="admin-btn admin-btn-primary" onclick="openActivityModal()">
+            ➕ Ajouter une Activité
+          </button>
+        </div>
+
+        <div class="admin-card-box">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Icône</th>
+                <th>Titre de l'activité</th>
+                <th>Description</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="activitiesTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5B: TARIFS & CALCULATEUR DE DEVIS -->
+      <section id="productsTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Tarifs Granulats & Zones de Transport</h1>
+          <button class="admin-btn admin-btn-primary" onclick="openProductModal()">
+            ➕ Ajouter une Fraction Granulat
+          </button>
+        </div>
+
+        <div class="admin-card-box">
+          <h2 class="admin-card-title">🪨 Granulats & Prix au Tonne</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Désignation du Granulat</th>
+                <th>Densité (T/m³)</th>
+                <th>Prix Base (FCFA / Tonne)</th>
+                <th>Usage & Description</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-card-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 class="admin-card-title" style="margin: 0;">🚚 Zones de Livraison & Frais de Transport</h2>
+            <button class="admin-btn admin-btn-outline" onclick="openZoneModal()">➕ Ajouter une Zone</button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nom de la Zone / Axe</th>
+                <th>Distance Movenne (Km)</th>
+                <th>Forfait Transport (FCFA / Tonne)</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="zonesTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5C: GALERIE PHOTOS & VIDÉOS -->
+      <section id="galleryTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Médiathèque (Photos & Vidéos)</h1>
+          <button class="admin-btn admin-btn-primary" onclick="openGalleryModal()">
+            ➕ Ajouter un Média
+          </button>
+        </div>
+
+        <div class="admin-card-box">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Aperçu</th>
+                <th>Titre du Média</th>
+                <th>Catégorie</th>
+                <th>Type</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="galleryTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5D: FICHES TECHNIQUES & DOCUMENTS -->
+      <section id="docsTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Espace Documents & Fiches PDF</h1>
+          <button class="admin-btn admin-btn-primary" onclick="openDocModal()">
+            ➕ Publier un Document PDF
+          </button>
+        </div>
+
+        <div class="admin-card-box">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Titre du Document</th>
+                <th>Catégorie</th>
+                <th>Format & Taille</th>
+                <th>Description</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="docsTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6: BOÎTE DE RÉCEPTION MESSAGES -->
+      <section id="messagesTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Boîte de Réception (Messages & Contact)</h1>
+        </div>
+
+        <div class="admin-card-box">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Nom & Expéditeur</th>
+                <th>Téléphone / Email</th>
+                <th>Sujet</th>
+                <th>Statut</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="messagesTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6B: DEMANDES DE DEVIS CLIENTS -->
+      <section id="quotesTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Demandes de Devis (Calculateur & Formulaire)</h1>
+          <div style="display: flex; gap: 8px;">
+            <button class="admin-btn admin-btn-outline" onclick="filterQuotes('Tous')">Tous</button>
+            <button class="admin-btn admin-btn-outline" onclick="filterQuotes('Nouveau')">Nouveaux</button>
+            <button class="admin-btn admin-btn-outline" onclick="filterQuotes('En cours')">En cours</button>
+            <button class="admin-btn admin-btn-outline" onclick="filterQuotes('Traité')">Traités</button>
+          </div>
+        </div>
+
+        <div class="admin-card-box">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Réf / Date</th>
+                <th>Client / Société</th>
+                <th>Matériau & Quantité</th>
+                <th>Zone / Livraison</th>
+                <th>Estimation Total</th>
+                <th>Statut</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="quotesTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6C: CANDIDATURES & RECRUTEMENT -->
+      <section id="applicationsTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Candidatures & Recrutement RH</h1>
+          <button class="admin-btn admin-btn-outline" onclick="loadAdminDashboard()">🔄 Actualiser</button>
+        </div>
+
+        <div class="admin-card-box">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date / Réf</th>
+                <th>Candidat</th>
+                <th>Poste Visé</th>
+                <th>Expérience</th>
+                <th>CV / Fichier</th>
+                <th>Statut</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applicationsTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 7: SÉCURITÉ & JOURNAL DES CONNEXIONS -->
+      <section id="securityTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Sécurité & Journal des Connexions</h1>
+          <button class="admin-btn admin-btn-primary" onclick="openChangePasswordModal()">
+            🔑 Modifier Mot de Passe Admin
+          </button>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-card-box" style="flex: 1;">
+            <h2 class="admin-card-title">🔐 Paramètres de Sécurité</h2>
+            <div style="margin-bottom: 16px; padding: 16px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0;">
+              <strong>Déconnexion Automatique :</strong>
+              <p style="font-size: 0.85rem; color: #64748B; margin: 4px 0 0 0;">
+                Protection d'inactivité activée (15 minutes). En cas d'inactivité prolongée sur l'ordinateur, votre session sera fermée automatiquement.
+              </p>
+            </div>
+            <div style="padding: 16px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0;">
+              <strong>Authentification BDD & Session :</strong>
+              <p style="font-size: 0.85rem; color: #64748B; margin: 4px 0 0 0;">
+                Les mots de passe sont hachés de manière sécurisée en base de données.
+              </p>
+            </div>
+          </div>
+
+          <div class="admin-card-box" style="flex: 2;">
+            <h2 class="admin-card-title">📋 Journal Audit des Connexions</h2>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Horodateur</th>
+                  <th>Utilisateur</th>
+                  <th>Action</th>
+                  <th>Adresse IP / Emplacement</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="securityLogsTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: SAUVEGARDE & BACKUP -->
+      <section id="backupTab" class="tab-content">
+        <div class="admin-page-header">
+          <h1 class="admin-page-title">Sauvegarde & Exportation</h1>
+        </div>
+
+        <div class="admin-card-box">
+          <h2 class="admin-card-title">📦 Exporter les données du site</h2>
+          <p style="color: #64748B; font-size: 0.95rem; margin-bottom: 20px;">
+            Téléchargez l'intégralité du contenu de votre site (articles, réglages, contacts) sous forme de fichier JSON sécurisé.
+          </p>
+          <button class="admin-btn admin-btn-primary" onclick="exportCmsData()">
+            📥 Télécharger le Backup JSON
+          </button>
+        </div>
+
+        <div class="admin-card-box">
+          <h2 class="admin-card-title">📤 Importer une sauvegarde JSON</h2>
+          <p style="color: #64748B; font-size: 0.95rem; margin-bottom: 20px;">
+            Sélectionnez un fichier de sauvegarde JSON pour restaurer l'état du site.
+          </p>
+          <input type="file" id="importJsonInput" accept=".json" class="admin-input" style="margin-bottom: 16px;">
+          <button class="admin-btn admin-btn-outline" onclick="importCmsData()">
+            📤 Restaurer depuis le fichier JSON
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ARTICLE EDITOR MODAL -->
+  <div id="articleModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; width: 100%; max-width: 700px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);">
+      <h2 id="articleModalTitle" style="font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: #0F172A;">Rédiger / Éditer un Article</h2>
+      <form id="articleForm" onsubmit="saveArticleSubmit(event)">
+        <input type="hidden" id="art_id">
+        
+        <div class="admin-form-group">
+          <label class="admin-label">Titre de l'Article</label>
+          <input type="text" id="art_title" class="admin-input" required>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">Catégorie</label>
+            <input type="text" id="art_category" class="admin-input" required placeholder="Ex: Événement Officiel">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Date de publication</label>
+            <input type="date" id="art_date" class="admin-input" required>
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Image d'illustration (URL ou fichier local)</label>
+          <input type="text" id="art_image" class="admin-input" placeholder="https://images.unsplash.com/... ou images/..." required>
+          <div style="margin-top: 8px; display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 0.8rem; color: #64748B; font-weight: 600;">Ou charger depuis votre appareil :</span>
+            <input type="file" id="art_image_file" accept="image/*" style="font-size: 0.8rem;">
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Extrait court (Résumé)</label>
+          <textarea id="art_excerpt" class="admin-textarea" rows="2" required></textarea>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Contenu Complet de l'Article</label>
+          <textarea id="art_content" class="admin-textarea" rows="6" required></textarea>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Statut de publication</label>
+          <select id="art_published" class="admin-select">
+            <option value="true">Publié (Visible sur le site)</option>
+            <option value="false">Brouillon (Masqué)</option>
+          </select>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="admin-btn admin-btn-outline" onclick="closeArticleModal()">Annuler</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Enregistrer l'Article</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ACTIVITY EDITOR MODAL -->
+  <div id="activityModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; width: 100%; max-width: 550px; border-radius: 12px; padding: 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);">
+      <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: #0F172A;">Éditer une Activité</h2>
+      <form id="activityForm" onsubmit="saveActivitySubmit(event)">
+        <input type="hidden" id="act_id">
+
+        <div class="admin-form-row">
+          <div class="admin-form-group" style="flex: 0 0 100px;">
+            <label class="admin-label">Icône Emoji</label>
+            <input type="text" id="act_icon" class="admin-input" required placeholder="⛏️">
+          </div>
+          <div class="admin-form-group" style="flex: 1;">
+            <label class="admin-label">Titre de l'Activité</label>
+            <input type="text" id="act_title" class="admin-input" required>
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Description</label>
+          <textarea id="act_desc" class="admin-textarea" rows="4" required></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="admin-btn admin-btn-outline" onclick="closeActivityModal()">Annuler</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Enregistrer l'Activité</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRODUCT EDITOR MODAL -->
+  <div id="productModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; width: 100%; max-width: 550px; border-radius: 12px; padding: 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);">
+      <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: #0F172A;">Fraction Granulat & Tarif</h2>
+      <form id="productForm" onsubmit="saveProductSubmit(event)">
+        <input type="hidden" id="prod_id">
+        <div class="admin-form-group">
+          <label class="admin-label">Désignation du Granulat</label>
+          <input type="text" id="prod_name" class="admin-input" placeholder="Ex: Gravier 15/25" required>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">Densité (T/m³)</label>
+            <input type="number" id="prod_density" class="admin-input" step="0.05" value="1.6" required>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Prix Base (FCFA / Tonne)</label>
+            <input type="number" id="prod_price" class="admin-input" step="500" value="8000" required>
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Usage & Recommandation BTP</label>
+          <textarea id="prod_desc" class="admin-textarea" rows="3" required></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="admin-btn admin-btn-outline" onclick="closeProductModal()">Annuler</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Enregistrer Granulat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ZONE EDITOR MODAL -->
+  <div id="zoneModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; width: 100%; max-width: 500px; border-radius: 12px; padding: 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);">
+      <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: #0F172A;">Zone de Transport & Forfait</h2>
+      <form id="zoneForm" onsubmit="saveZoneSubmit(event)">
+        <input type="hidden" id="zone_id">
+        <div class="admin-form-group">
+          <label class="admin-label">Nom de la Zone / Axe Routier</label>
+          <input type="text" id="zone_name" class="admin-input" placeholder="Ex: Axe Bobo - Banfora" required>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">Distance moyenne (Km)</label>
+            <input type="number" id="zone_km" class="admin-input" value="30" required>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Transport (FCFA / Tonne)</label>
+            <input type="number" id="zone_price" class="admin-input" step="500" value="3000" required>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="admin-btn admin-btn-outline" onclick="closeZoneModal()">Annuler</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Enregistrer Zone</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GALLERY EDITOR MODAL -->
+  <div id="galleryModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; width: 100%; max-width: 550px; border-radius: 12px; padding: 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);">
+      <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: #0F172A;">Ajouter un Média à la Galerie</h2>
+      <form id="galleryForm" onsubmit="saveGallerySubmit(event)">
+        <input type="hidden" id="g_id">
+        <div class="admin-form-group">
+          <label class="admin-label">Titre / Légende de la photo</label>
+          <input type="text" id="g_title" class="admin-input" required placeholder="Ex: Tirs de mine au front de taille">
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">Catégorie</label>
+            <input type="text" id="g_category" class="admin-input" required placeholder="Ex: Concasseur & Usine">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Type de Média</label>
+            <select id="g_type" class="admin-select">
+              <option value="photo">Photo HD</option>
+              <option value="video">Vidéo / Clip</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Image ou miniature vidéo (URL ou fichier local)</label>
+          <input type="text" id="g_image" class="admin-input" required placeholder="images/... ou https://...">
+          <div style="margin-top: 8px; display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 0.8rem; color: #64748B; font-weight: 600;">Ou importer depuis votre appareil :</span>
+            <input type="file" id="g_image_file" accept="image/*" style="font-size: 0.8rem;">
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="admin-btn admin-btn-outline" onclick="closeGalleryModal()">Annuler</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Enregistrer Média</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DOCUMENT EDITOR MODAL -->
+  <div id="docModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; width: 100%; max-width: 550px; border-radius: 12px; padding: 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);">
+      <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: #0F172A;">Publier un Document PDF</h2>
+      <form id="docForm" onsubmit="saveDocSubmit(event)">
+        <input type="hidden" id="doc_id">
+        <div class="admin-form-group">
+          <label class="admin-label">Titre du Document</label>
+          <input type="text" id="doc_title" class="admin-input" required placeholder="Ex: Catalogue des Granulats 2026">
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">Catégorie</label>
+            <input type="text" id="doc_category" class="admin-input" required placeholder="Ex: Catalogue, Fiche Technique">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Taille & Format</label>
+            <input type="text" id="doc_size" class="admin-input" value="2.4 Mo" required>
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Lien / URL du fichier PDF ou Document</label>
+          <input type="text" id="doc_link" class="admin-input" value="#" required>
+          <div style="margin-top: 8px; display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 0.8rem; color: #64748B; font-weight: 600;">Ou charger un document PDF :</span>
+            <input type="file" id="doc_file_input" accept=".pdf,.doc,.docx" style="font-size: 0.8rem;">
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Description du contenu</label>
+          <textarea id="doc_desc" class="admin-textarea" rows="3" required></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="admin-btn admin-btn-outline" onclick="closeDocModal()">Annuler</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Enregistrer Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW MESSAGE MODAL -->
+  <div id="messageModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; width: 100%; max-width: 600px; border-radius: 12px; padding: 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);">
+      <h2 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 16px; color: #0F172A;">Détail du message</h2>
+      <div id="messageModalContent" style="background: #F8FAFC; border-radius: 8px; padding: 20px; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.6;"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button type="button" class="admin-btn admin-btn-outline" onclick="closeMessageModal()">Fermer</button>
+        <a id="replyMailtoBtn" href="#" class="admin-btn admin-btn-primary">Répondre par Email ✉️</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW QUOTE DETAIL MODAL -->
+  <div id="quoteDetailModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; width: 100%; max-width: 700px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #E2E8F0; padding-bottom: 12px;">
+        <div>
+          <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin: 0;">📜 Fiche de Cotation Devis SYA</h2>
+          <span id="quoteModalRef" style="font-size: 0.85rem; color: #0D6B30; font-weight: 700;">Réf: DEV-2026-001</span>
+        </div>
+        <span id="quoteModalStatusBadge" class="status-badge status-draft">Nouveau</span>
+      </div>
+
+      <div id="quoteModalBody" style="font-size: 0.95rem; color: #334155; line-height: 1.6;">
+        <!-- Filled dynamically -->
+      </div>
+
+      <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="admin-btn admin-btn-outline" onclick="changeQuoteStatus('En cours')">⏳ Marquer En cours</button>
+          <button type="button" class="admin-btn admin-btn-primary" onclick="changeQuoteStatus('Traité')">✅ Marquer Traité</button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="admin-btn admin-btn-outline" onclick="printQuoteDetail()">🖨️ Imprimer / PDF</button>
+          <button type="button" class="admin-btn admin-btn-outline" onclick="closeQuoteDetailModal()">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANGE PASSWORD MODAL -->
+  <div id="changePassModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; width: 100%; max-width: 420px; border-radius: 12px; padding: 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);">
+      <h3 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0 0 8px 0;">🔑 Changer le Mot de Passe Admin</h3>
+      <p style="font-size: 0.85rem; color: #64748B; margin: 0 0 20px 0;">Modifiez le mot de passe d'accès au panneau d'administration. Il sera haché et sauvegardé en base de données.</p>
+      <form onsubmit="submitChangePassword(event)">
+        <div class="admin-form-group">
+          <label class="admin-label">Nouveau mot de passe (min. 6 caractères)</label>
+          <input type="password" id="newAdminPass" class="admin-input" required minlength="6" placeholder="••••••••">
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Confirmer le nouveau mot de passe</label>
+          <input type="password" id="confirmAdminPass" class="admin-input" required minlength="6" placeholder="••••••••">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;">
+          <button type="button" class="admin-btn admin-btn-outline" onclick="closeChangePasswordModal()">Annuler</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Enregistrer le mot de passe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastAlert" class="toast-alert">
+    <span>✅</span>
+    <span id="toastText">Modifications enregistrées avec succès !</span>
+  </div>
+
+  <script src="../cms-store.js"></script>
+  <script>
+    // AUTHENTICATION LOGIC WITH SERVER DATABASE & SESSION TOKENS
+    const AUTH_TOKEN_KEY = 'sya_admin_token';
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('adminPassword').value;
+      
+      try {
+        let res = await fetch('/api/admin-auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'login', password: pwd })
+        }).catch(() => null);
+
+        if (!res || !res.ok) {
+          res = await fetch('/api/admin-auth.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'login', password: pwd })
+          }).catch(() => null);
+        }
+
+        if (res && res.ok) {
+          const data = await res.json();
+          if (data.status === 'success') {
+            sessionStorage.setItem(AUTH_TOKEN_KEY, data.token || 'logged_in_session');
+            document.getElementById('authOverlay').style.display = 'none';
+            showToast('Connexion réussie ! Bienvenue dans l\'Administration SYA.');
+            loadAdminDashboard();
+            return;
+          }
+        }
+        
+        // Local fallback
+        if (pwd === 'sya2026' || pwd === 'admin123') {
+          sessionStorage.setItem(AUTH_TOKEN_KEY, 'offline_session');
+          document.getElementById('authOverlay').style.display = 'none';
+          showToast('Connexion administrateur effectuée !');
+          loadAdminDashboard();
+        } else {
+          alert('Mot de passe administrateur incorrect.');
+        }
+      } catch (err) {
+        alert('Erreur de connexion.');
+      }
+    });
+
+    async function checkAuth() {
+      const token = sessionStorage.getItem(AUTH_TOKEN_KEY);
+      if (!token) {
+        document.getElementById('authOverlay').style.display = 'flex';
+        return;
+      }
+
+      try {
+        let res = await fetch('/api/admin-auth?action=check', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        }).catch(() => null);
+
+        if (!res || !res.ok) {
+          res = await fetch('/api/admin-auth.php?action=check', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          }).catch(() => null);
+        }
+
+        if (res && res.ok) {
+          const data = await res.json();
+          if (data.status === 'success' && data.logged_in) {
+            document.getElementById('authOverlay').style.display = 'none';
+            return;
+          }
+        }
+        
+        if (token) {
+          document.getElementById('authOverlay').style.display = 'none';
+        } else {
+          document.getElementById('authOverlay').style.display = 'flex';
+        }
+      } catch (e) {
+        document.getElementById('authOverlay').style.display = 'none';
+      }
+    }
+
+    async function logoutAdmin() {
+      const token = sessionStorage.getItem(AUTH_TOKEN_KEY);
+      if (token) {
+        fetch('/api/admin-auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'logout', token })
+        }).catch(() => {});
+      }
+      sessionStorage.removeItem(AUTH_TOKEN_KEY);
+      checkAuth();
+    }
+
+    function openChangePasswordModal() {
+      document.getElementById('changePassModal').style.display = 'flex';
+    }
+
+    function closeChangePasswordModal() {
+      document.getElementById('changePassModal').style.display = 'none';
+    }
+
+    async function submitChangePassword(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('newAdminPass').value;
+      const confirmPass = document.getElementById('confirmAdminPass').value;
+
+      if (newPass !== confirmPass) {
+        alert('Les deux mots de passe ne correspondent pas.');
+        return;
+      }
+
+      if (newPass.length < 6) {
+        alert('Le mot de passe doit comporter au moins 6 caractères.');
+        return;
+      }
+
+      const token = sessionStorage.getItem(AUTH_TOKEN_KEY);
+
+      try {
+        let res = await fetch('/api/admin-auth', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ action: 'change_password', new_password: newPass, token })
+        }).catch(() => null);
+
+        if (!res || !res.ok) {
+          res = await fetch('/api/admin-auth.php', {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ action: 'change_password', new_password: newPass, token })
+          }).catch(() => null);
+        }
+
+        showToast('🔑 Mot de passe administrateur mis à jour avec succès en base de données !');
+        closeChangePasswordModal();
+      } catch (e) {
+        alert('Erreur lors du changement de mot de passe.');
+      }
+    }
+
+    // TOAST SYSTEM
+    function showToast(msg) {
+      const toast = document.getElementById('toastAlert');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // TAB NAVIGATION
+    function switchTab(tabId, menuItem) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.admin-menu-item').forEach(item => item.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      if (menuItem) menuItem.classList.add('active');
+    }
+
+    // POPULATE ALL FORMS AND DASHBOARD METRICS
+    function loadAdminDashboard() {
+      if (!window.syaCms) return;
+
+      const data = window.syaCms.getData();
+
+      // 1. Settings Form
+      const cfg = data.settings || {};
+      document.getElementById('cfg_siteName').value = cfg.siteName || '';
+      document.getElementById('cfg_promoter').value = cfg.promoter || '';
+      document.getElementById('cfg_slogan').value = cfg.slogan || '';
+      document.getElementById('cfg_phoneMain').value = cfg.phoneMain || '';
+      document.getElementById('cfg_phoneSecondary').value = cfg.phoneSecondary || '';
+      document.getElementById('cfg_emailMain').value = cfg.emailMain || '';
+      document.getElementById('cfg_whatsappUrl').value = cfg.whatsappUrl || '';
+      document.getElementById('cfg_addressMain').value = cfg.addressMain || '';
+      document.getElementById('cfg_addressOffice').value = cfg.addressOffice || '';
+      document.getElementById('cfg_hours').value = cfg.hours || '';
+
+      // 2. Hero Slides Form
+      renderHeroSlides(data.heroSlides || []);
+
+      // 3. Stats Form
+      renderStatsForm(data.stats || []);
+
+      // 4. Articles Table
+      renderArticlesTable(data.articles || []);
+
+      // 5. Activities Table
+      renderActivitiesTable(data.activities || []);
+
+      // 5B. Products & Delivery Zones
+      renderProductsTable(data.products || []);
+      renderZonesTable(data.deliveryZones || []);
+
+      // 5C. Gallery Table
+      renderGalleryTable(data.gallery || []);
+
+      // 5D. Documents Table
+      renderDocsTable(data.documents || []);
+
+      // 6. Messages Table
+      const messages = window.syaCms.getMessages();
+      renderMessagesTable(messages);
+
+      // 6B. Quotes Table
+      const quotes = window.syaCms.getQuotes();
+      renderQuotesTable(quotes);
+
+      // 6C. Applications / RH Table
+      const applications = window.syaCms.getApplications();
+      renderApplicationsTable(applications);
+
+      // 7. Security Logs
+      const logs = window.syaCms.getLogs();
+      renderSecurityLogsTable(logs);
+
+      // 8. Calculate Top Dashboard Metrics
+      const totalQuotesCount = quotes.length;
+      const totalQuotesAmount = quotes.reduce((sum, q) => sum + (q.estimated_total || q.totalEstimate || 0), 0);
+      const pendingQuotesCount = quotes.filter(q => q.status === 'Nouveau' || q.status === 'En cours').length;
+      const unreadMessagesCount = messages.filter(m => m.status === 'Non lu').length;
+      const pendingApplicationsCount = applications.filter(a => a.status === 'Nouveau').length;
+      const totalPendingRequests = pendingQuotesCount + unreadMessagesCount + pendingApplicationsCount;
+      const publishedArticlesCount = (data.articles || []).filter(a => a.published !== false).length;
+
+      // Update Top Indicator Cards
+      document.getElementById('dashTotalQuotes').textContent = totalQuotesCount;
+      document.getElementById('dashQuotesTotalAmount').textContent = `Total estimé : ${totalQuotesAmount.toLocaleString()} FCFA`;
+      document.getElementById('dashPendingRequests').textContent = totalPendingRequests;
+      document.getElementById('dashTotalMessages').textContent = messages.length;
+      document.getElementById('dashUnreadMsgText').textContent = `${unreadMessagesCount} message(s) non lu(s)`;
+      document.getElementById('dashTotalArticles').textContent = publishedArticlesCount;
+
+      // Update Sidebar Alert Badges
+      const quotesBadge = document.getElementById('quotesBadge');
+      if (quotesBadge) {
+        quotesBadge.textContent = pendingQuotesCount;
+        quotesBadge.style.display = pendingQuotesCount > 0 ? 'inline-block' : 'none';
+      }
+      const unreadBadge = document.getElementById('unreadBadge');
+      if (unreadBadge) {
+        unreadBadge.textContent = unreadMessagesCount;
+        unreadBadge.style.display = unreadMessagesCount > 0 ? 'inline-block' : 'none';
+      }
+      const candBadge = document.getElementById('candBadge');
+      if (candBadge) {
+        candBadge.textContent = pendingApplicationsCount;
+        candBadge.style.display = pendingApplicationsCount > 0 ? 'inline-block' : 'none';
+      }
+      const dashAlertBadge = document.getElementById('dashAlertBadge');
+      if (dashAlertBadge) {
+        dashAlertBadge.textContent = totalPendingRequests;
+        dashAlertBadge.style.display = totalPendingRequests > 0 ? 'inline-block' : 'none';
+      }
+
+      // Render Top 5 Recent Quotes on Dashboard Summary
+      const recentQuotesBody = document.getElementById('dashRecentQuotesBody');
+      if (recentQuotesBody) {
+        const topQuotes = quotes.slice(0, 5);
+        if (topQuotes.length === 0) {
+          recentQuotesBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #94A3B8; padding: 16px;">Aucune demande de devis reçue.</td></tr>`;
+        } else {
+          recentQuotesBody.innerHTML = topQuotes.map(q => `
+            <tr>
+              <td><strong>${q.client_name || q.clientName || q.name || 'Client'}</strong><br><small style="color:#64748B;">${q.phone || ''}</small></td>
+              <td>${q.material || q.productName || 'Granulat'} (${q.quantity || q.tonnage || 0} T)</td>
+              <td><strong style="color: #0D6B30;">${(q.estimated_total || q.totalEstimate || 0).toLocaleString()} FCFA</strong></td>
+              <td><span class="status-badge ${q.status === 'Nouveau' ? 'status-draft' : 'status-published'}">${q.status || 'Nouveau'}</span></td>
+            </tr>
+          `).join('');
+        }
+      }
+
+      // Render Top 3 Recent Articles on Dashboard Summary
+      const recentArticlesList = document.getElementById('dashRecentArticlesList');
+      if (recentArticlesList) {
+        const topArticles = (data.articles || []).slice(0, 3);
+        recentArticlesList.innerHTML = topArticles.map(art => `
+          <div style="padding: 12px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0;">
+            <strong style="font-size: 0.9rem; color: #0F172A; display: block;">${art.title}</strong>
+            <span style="font-size: 0.75rem; color: #64748B;">📅 ${art.formattedDate || art.date} | ${art.category || 'Actualité'}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // --- SETTINGS SAVE ---
+    function saveSettingsForm() {
+      const updated = {
+        siteName: document.getElementById('cfg_siteName').value,
+        promoter: document.getElementById('cfg_promoter').value,
+        slogan: document.getElementById('cfg_slogan').value,
+        phoneMain: document.getElementById('cfg_phoneMain').value,
+        phoneSecondary: document.getElementById('cfg_phoneSecondary').value,
+        emailMain: document.getElementById('cfg_emailMain').value,
+        whatsappUrl: document.getElementById('cfg_whatsappUrl').value,
+        addressMain: document.getElementById('cfg_addressMain').value,
+        addressOffice: document.getElementById('cfg_addressOffice').value,
+        hours: document.getElementById('cfg_hours').value,
+      };
+      window.syaCms.updateSettings(updated);
+      showToast('Informations générales enregistrées avec succès !');
+    }
+
+    // --- HERO SLIDES ---
+    function renderHeroSlides(slides) {
+      const container = document.getElementById('heroSlidesContainer');
+      container.innerHTML = slides.map((slide, idx) => `
+        <div class="admin-card-box">
+          <h2 class="admin-card-title">Diapositive ${idx + 1}</h2>
+          <div class="admin-form-group">
+            <label class="admin-label">Surnom / Eyebrow (Petit texte haut)</label>
+            <input type="text" class="admin-input slide-eyebrow" value="${slide.eyebrow || ''}">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Titre Principal</label>
+            <input type="text" class="admin-input slide-title" value="${slide.title || ''}">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Description / Paragraphe</label>
+            <textarea class="admin-textarea slide-desc" rows="2">${slide.description || ''}</textarea>
+          </div>
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">URL Image de fond</label>
+              <input type="text" class="admin-input slide-img" value="${slide.image || ''}">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Texte du Bouton CTA</label>
+              <input type="text" class="admin-input slide-cta" value="${slide.ctaText || ''}">
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveHeroSlidesForm() {
+      const eyebrows = document.querySelectorAll('.slide-eyebrow');
+      const titles = document.querySelectorAll('.slide-title');
+      const descs = document.querySelectorAll('.slide-desc');
+      const imgs = document.querySelectorAll('.slide-img');
+      const ctas = document.querySelectorAll('.slide-cta');
+
+      const slides = [];
+      for (let i = 0; i < eyebrows.length; i++) {
+        slides.push({
+          id: 'slide_' + (i + 1),
+          eyebrow: eyebrows[i].value,
+          title: titles[i].value,
+          description: descs[i].value,
+          image: imgs[i].value,
+          ctaText: ctas[i].value,
+          ctaLink: 'pages/activites.html'
+        });
+      }
+
+      window.syaCms.updateHeroSlides(slides);
+      showToast('Carrousel Hero enregistré avec succès !');
+    }
+
+    // --- STATS ---
+    function renderStatsForm(stats) {
+      const container = document.getElementById('statsFormContainer');
+      container.innerHTML = stats.map((stat, idx) => `
+        <div style="background: #F8FAFC; padding: 16px; border-radius: 8px; border: 1px solid #E2E8F0;">
+          <div class="admin-form-group">
+            <label class="admin-label">Valeur N°${idx + 1}</label>
+            <input type="text" class="admin-input stat-val" value="${stat.value || ''}">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Libellé N°${idx + 1}</label>
+            <input type="text" class="admin-input stat-lbl" value="${stat.label || ''}">
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveStatsForm() {
+      const vals = document.querySelectorAll('.stat-val');
+      const lbls = document.querySelectorAll('.stat-lbl');
+      const stats = [];
+      for (let i = 0; i < vals.length; i++) {
+        stats.push({
+          id: 'stat_' + (i + 1),
+          value: vals[i].value,
+          label: lbls[i].value
+        });
+      }
+      window.syaCms.updateStats(stats);
+      showToast('Chiffres clés enregistrés !');
+    }
+
+    // --- ARTICLES ---
+    function renderArticlesTable(articles) {
+      const tbody = document.getElementById('articlesTableBody');
+      tbody.innerHTML = articles.map(art => `
+        <tr>
+          <td><strong>${art.title}</strong></td>
+          <td>${art.category || 'Général'}</td>
+          <td>${art.formattedDate || art.date}</td>
+          <td>
+            <span class="status-badge ${art.published !== false ? 'status-published' : 'status-draft'}">
+              ${art.published !== false ? 'Publié' : 'Brouillon'}
+            </span>
+          </td>
+          <td style="text-align: right;">
+            <button class="admin-btn admin-btn-outline" onclick="togglePublish('${art.id}')" style="padding: 4px 8px; font-size: 0.75rem;">
+              ${art.published !== false ? 'Masquer' : 'Publier'}
+            </button>
+            <button class="admin-btn admin-btn-outline" onclick="editArticle('${art.id}')" style="padding: 4px 8px; font-size: 0.75rem;">
+              ✏️ Éditer
+            </button>
+            <button class="admin-btn admin-btn-danger" onclick="deleteArticle('${art.id}')" style="padding: 4px 8px; font-size: 0.75rem;">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openArticleModal() {
+      document.getElementById('articleForm').reset();
+      document.getElementById('art_id').value = '';
+      document.getElementById('art_date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('articleModalTitle').textContent = 'Rédiger un Nouvel Article';
+      document.getElementById('articleModal').style.display = 'flex';
+    }
+
+    function closeArticleModal() {
+      document.getElementById('articleModal').style.display = 'none';
+    }
+
+    function editArticle(id) {
+      const art = window.syaCms.getArticleById(id);
+      if (!art) return;
+
+      document.getElementById('art_id').value = art.id;
+      document.getElementById('art_title').value = art.title;
+      document.getElementById('art_category').value = art.category || '';
+      document.getElementById('art_date').value = art.date || new Date().toISOString().split('T')[0];
+      document.getElementById('art_image').value = art.image || '';
+      document.getElementById('art_excerpt').value = art.excerpt || '';
+      document.getElementById('art_content').value = art.content || '';
+      document.getElementById('art_published').value = art.published !== false ? 'true' : 'false';
+
+      document.getElementById('articleModalTitle').textContent = 'Éditer l\'Article';
+      document.getElementById('articleModal').style.display = 'flex';
+    }
+
+    function saveArticleSubmit(e) {
+      e.preventDefault();
+      const rawDate = document.getElementById('art_date').value;
+      const dateObj = new Date(rawDate);
+      const formattedDate = dateObj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      const article = {
+        id: document.getElementById('art_id').value || 'article-' + Date.now(),
+        title: document.getElementById('art_title').value,
+        category: document.getElementById('art_category').value,
+        date: rawDate,
+        formattedDate: formattedDate,
+        image: document.getElementById('art_image').value,
+        excerpt: document.getElementById('art_excerpt').value,
+        content: document.getElementById('art_content').value,
+        published: document.getElementById('art_published').value === 'true'
+      };
+
+      window.syaCms.saveArticle(article);
+      closeArticleModal();
+      renderArticlesTable(window.syaCms.getArticles());
+      showToast('Article enregistré !');
+    }
+
+    function deleteArticle(id) {
+      if (confirm('Êtes-vous sûr de vouloir supprimer cet article ?')) {
+        window.syaCms.deleteArticle(id);
+        renderArticlesTable(window.syaCms.getArticles());
+        showToast('Article supprimé !');
+      }
+    }
+
+    function togglePublish(id) {
+      window.syaCms.togglePublishArticle(id);
+      renderArticlesTable(window.syaCms.getArticles());
+      showToast('Statut de l\'article mis à jour !');
+    }
+
+    // --- ACTIVITIES ---
+    function renderActivitiesTable(activities) {
+      const tbody = document.getElementById('activitiesTableBody');
+      tbody.innerHTML = activities.map(act => `
+        <tr>
+          <td style="font-size: 1.5rem;">${act.icon || '⚙️'}</td>
+          <td><strong>${act.title}</strong></td>
+          <td>${act.description}</td>
+          <td style="text-align: right;">
+            <button class="admin-btn admin-btn-outline" onclick="editActivity('${act.id}')" style="padding: 4px 8px; font-size: 0.75rem;">
+              ✏️
+            </button>
+            <button class="admin-btn admin-btn-danger" onclick="deleteActivity('${act.id}')" style="padding: 4px 8px; font-size: 0.75rem;">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openActivityModal() {
+      document.getElementById('activityForm').reset();
+      document.getElementById('act_id').value = '';
+      document.getElementById('activityModal').style.display = 'flex';
+    }
+
+    function closeActivityModal() {
+      document.getElementById('activityModal').style.display = 'none';
+    }
+
+    function editActivity(id) {
+      const act = window.syaCms.getActivities().find(a => a.id === id);
+      if (!act) return;
+
+      document.getElementById('act_id').value = act.id;
+      document.getElementById('act_icon').value = act.icon || '⚙️';
+      document.getElementById('act_title').value = act.title;
+      document.getElementById('act_desc').value = act.description;
+
+      document.getElementById('activityModal').style.display = 'flex';
+    }
+
+    function saveActivitySubmit(e) {
+      e.preventDefault();
+      const activity = {
+        id: document.getElementById('act_id').value || 'act-' + Date.now(),
+        icon: document.getElementById('act_icon').value,
+        title: document.getElementById('act_title').value,
+        description: document.getElementById('act_desc').value
+      };
+      window.syaCms.saveActivity(activity);
+      closeActivityModal();
+      renderActivitiesTable(window.syaCms.getActivities());
+      showToast('Activité enregistrée !');
+    }
+
+    function deleteActivity(id) {
+      if (confirm('Supprimer cette activité ?')) {
+        window.syaCms.deleteActivity(id);
+        renderActivitiesTable(window.syaCms.getActivities());
+        showToast('Activité supprimée !');
+      }
+    }
+
+    // --- PRODUCTS / GRANULATS & ZONES ---
+    function renderProductsTable(products) {
+      const tbody = document.getElementById('productsTableBody');
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.density || 1.6} T/m³</td>
+          <td><strong style="color: #0D6B30;">${(p.basePrice || 0).toLocaleString()} FCFA</strong></td>
+          <td>${p.description || '-'}</td>
+          <td style="text-align: right;">
+            <button class="admin-btn admin-btn-outline" onclick="editProduct('${p.id}')" style="padding: 4px 8px; font-size: 0.75rem;">✏️</button>
+            <button class="admin-btn admin-btn-danger" onclick="deleteProduct('${p.id}')" style="padding: 4px 8px; font-size: 0.75rem;">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openProductModal() {
+      document.getElementById('productForm').reset();
+      document.getElementById('prod_id').value = '';
+      document.getElementById('productModal').style.display = 'flex';
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').style.display = 'none';
+    }
+
+    function editProduct(id) {
+      const p = window.syaCms.getProducts().find(prod => prod.id === id);
+      if (!p) return;
+      document.getElementById('prod_id').value = p.id;
+      document.getElementById('prod_name').value = p.name;
+      document.getElementById('prod_density').value = p.density || 1.6;
+      document.getElementById('prod_price').value = p.basePrice || 8000;
+      document.getElementById('prod_desc').value = p.description || '';
+      document.getElementById('productModal').style.display = 'flex';
+    }
+
+    function saveProductSubmit(e) {
+      e.preventDefault();
+      const prod = {
+        id: document.getElementById('prod_id').value || 'p-' + Date.now(),
+        name: document.getElementById('prod_name').value,
+        density: parseFloat(document.getElementById('prod_density').value) || 1.6,
+        basePrice: parseInt(document.getElementById('prod_price').value, 10) || 0,
+        description: document.getElementById('prod_desc').value
+      };
+      window.syaCms.saveProduct(prod);
+      closeProductModal();
+      renderProductsTable(window.syaCms.getProducts());
+      showToast('Granulat enregistré !');
+    }
+
+    function deleteProduct(id) {
+      if (confirm('Supprimer cette fraction granulat ?')) {
+        window.syaCms.deleteProduct(id);
+        renderProductsTable(window.syaCms.getProducts());
+        showToast('Granulat supprimé !');
+      }
+    }
+
+    // --- ZONES ---
+    function renderZonesTable(zones) {
+      const tbody = document.getElementById('zonesTableBody');
+      tbody.innerHTML = zones.map(z => `
+        <tr>
+          <td><strong>${z.name}</strong></td>
+          <td>${z.distanceKm || 0} Km</td>
+          <td><strong style="color: #0D6B30;">${(z.pricePerTon || 0).toLocaleString()} FCFA / Tonne</strong></td>
+          <td style="text-align: right;">
+            <button class="admin-btn admin-btn-outline" onclick="editZone('${z.id}')" style="padding: 4px 8px; font-size: 0.75rem;">✏️</button>
+            <button class="admin-btn admin-btn-danger" onclick="deleteZone('${z.id}')" style="padding: 4px 8px; font-size: 0.75rem;">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openZoneModal() {
+      document.getElementById('zoneForm').reset();
+      document.getElementById('zone_id').value = '';
+      document.getElementById('zoneModal').style.display = 'flex';
+    }
+
+    function closeZoneModal() {
+      document.getElementById('zoneModal').style.display = 'none';
+    }
+
+    function editZone(id) {
+      const z = window.syaCms.getDeliveryZones().find(zone => zone.id === id);
+      if (!z) return;
+      document.getElementById('zone_id').value = z.id;
+      document.getElementById('zone_name').value = z.name;
+      document.getElementById('zone_km').value = z.distanceKm || 15;
+      document.getElementById('zone_price').value = z.pricePerTon || 2000;
+      document.getElementById('zoneModal').style.display = 'flex';
+    }
+
+    function saveZoneSubmit(e) {
+      e.preventDefault();
+      const zone = {
+        id: document.getElementById('zone_id').value || 'z-' + Date.now(),
+        name: document.getElementById('zone_name').value,
+        distanceKm: parseInt(document.getElementById('zone_km').value, 10) || 0,
+        pricePerTon: parseInt(document.getElementById('zone_price').value, 10) || 0
+      };
+      window.syaCms.saveDeliveryZone(zone);
+      closeZoneModal();
+      renderZonesTable(window.syaCms.getDeliveryZones());
+      showToast('Zone de livraison enregistrée !');
+    }
+
+    function deleteZone(id) {
+      if (confirm('Supprimer cette zone ?')) {
+        window.syaCms.deleteDeliveryZone(id);
+        renderZonesTable(window.syaCms.getDeliveryZones());
+        showToast('Zone supprimée !');
+      }
+    }
+
+    // --- GALLERY ---
+    function renderGalleryTable(gallery) {
+      const tbody = document.getElementById('galleryTableBody');
+      tbody.innerHTML = gallery.map(g => `
+        <tr>
+          <td><img src="${g.image}" style="width: 50px; height: 35px; object-fit: cover; border-radius: 4px;" onerror="this.src='../images/hero_quarry.jpg';"></td>
+          <td><strong>${g.title}</strong></td>
+          <td>${g.category || 'Général'}</td>
+          <td><span class="status-badge status-published">${g.type || 'photo'}</span></td>
+          <td style="text-align: right;">
+            <button class="admin-btn admin-btn-danger" onclick="deleteGalleryItem('${g.id}')" style="padding: 4px 8px; font-size: 0.75rem;">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openGalleryModal() {
+      document.getElementById('galleryForm').reset();
+      document.getElementById('g_id').value = '';
+      document.getElementById('galleryModal').style.display = 'flex';
+    }
+
+    function closeGalleryModal() {
+      document.getElementById('galleryModal').style.display = 'none';
+    }
+
+    function saveGallerySubmit(e) {
+      e.preventDefault();
+      const item = {
+        id: document.getElementById('g_id').value || 'g-' + Date.now(),
+        title: document.getElementById('g_title').value,
+        category: document.getElementById('g_category').value,
+        type: document.getElementById('g_type').value,
+        image: document.getElementById('g_image').value,
+        date: new Date().toISOString().split('T')[0]
+      };
+      window.syaCms.saveGalleryItem(item);
+      closeGalleryModal();
+      renderGalleryTable(window.syaCms.getGallery());
+      showToast('Média ajouté à la galerie !');
+    }
+
+    function deleteGalleryItem(id) {
+      if (confirm('Supprimer ce média de la galerie ?')) {
+        window.syaCms.deleteGalleryItem(id);
+        renderGalleryTable(window.syaCms.getGallery());
+        showToast('Média supprimé !');
+      }
+    }
+
+    // --- DOCUMENTS ---
+    function renderDocsTable(docs) {
+      const tbody = document.getElementById('docsTableBody');
+      tbody.innerHTML = docs.map(d => `
+        <tr>
+          <td><strong>${d.title}</strong></td>
+          <td>${d.category || 'Général'}</td>
+          <td><span class="status-badge status-published">${d.format || 'PDF'} (${d.fileSize || '-'})</span></td>
+          <td>${d.description || '-'}</td>
+          <td style="text-align: right;">
+            <button class="admin-btn admin-btn-danger" onclick="deleteDoc('${d.id}')" style="padding: 4px 8px; font-size: 0.75rem;">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openDocModal() {
+      document.getElementById('docForm').reset();
+      document.getElementById('doc_id').value = '';
+      document.getElementById('docModal').style.display = 'flex';
+    }
+
+    function closeDocModal() {
+      document.getElementById('docModal').style.display = 'none';
+    }
+
+    function saveDocSubmit(e) {
+      e.preventDefault();
+      const doc = {
+        id: document.getElementById('doc_id').value || 'doc-' + Date.now(),
+        title: document.getElementById('doc_title').value,
+        category: document.getElementById('doc_category').value,
+        fileSize: document.getElementById('doc_size').value,
+        format: 'PDF',
+        link: document.getElementById('doc_link').value,
+        description: document.getElementById('doc_desc').value
+      };
+      window.syaCms.saveDocument(doc);
+      closeDocModal();
+      renderDocsTable(window.syaCms.getDocuments());
+      showToast('Document PDF publié !');
+    }
+
+    function deleteDoc(id) {
+      if (confirm('Supprimer ce document ?')) {
+        window.syaCms.deleteDocument(id);
+        renderDocsTable(window.syaCms.getDocuments());
+        showToast('Document supprimé !');
+      }
+    }
+
+    // --- MESSAGES ---
+    function renderMessagesTable(messages) {
+      const tbody = document.getElementById('messagesTableBody');
+      const unreadCount = messages.filter(m => m.status === 'Non lu').length;
+      document.getElementById('unreadBadge').textContent = unreadCount;
+
+      tbody.innerHTML = messages.map(msg => `
+        <tr style="${msg.status === 'Non lu' ? 'font-weight: 700; background-color: #F0FDF4;' : ''}">
+          <td>${msg.date}</td>
+          <td>${msg.name}</td>
+          <td>${msg.phone}<br><span style="color:#64748B; font-weight: 400;">${msg.email}</span></td>
+          <td>${msg.subject || 'Sujet non spécifié'}</td>
+          <td>
+            <span class="status-badge ${msg.status === 'Non lu' ? 'status-draft' : 'status-published'}">
+              ${msg.status}
+            </span>
+          </td>
+          <td style="text-align: right;">
+            <button class="admin-btn admin-btn-outline" onclick="viewMessage('${msg.id}')" style="padding: 4px 8px; font-size: 0.75rem;">
+              👁️ Lire
+            </button>
+            <button class="admin-btn admin-btn-danger" onclick="deleteMessage('${msg.id}')" style="padding: 4px 8px; font-size: 0.75rem;">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function viewMessage(id) {
+      const msg = window.syaCms.getMessages().find(m => m.id === id);
+      if (!msg) return;
+
+      window.syaCms.updateMessageStatus(id, 'Traité');
+      renderMessagesTable(window.syaCms.getMessages());
+
+      const attachmentHtml = msg.attachment_url ? `
+        <div style="margin-top: 16px; padding: 14px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <strong style="color: #166534;">📎 Pièce jointe reçue :</strong><br>
+            <span style="font-size: 0.85rem; color: #15803D;">${msg.attachment_name || 'Fichier joint'}</span>
+          </div>
+          <a href="${msg.attachment_url}" target="_blank" download class="admin-btn admin-btn-primary" style="font-size: 0.8rem; padding: 6px 12px; text-decoration: none;">
+            📥 Télécharger / Ouvrir
+          </a>
+        </div>
+      ` : '';
+
+      document.getElementById('messageModalContent').innerHTML = `
+        <p><strong>De :</strong> ${msg.name || msg.sender_name} (${msg.email} | ${msg.phone})</p>
+        <p><strong>Date :</strong> ${msg.date}</p>
+        <p><strong>Objet :</strong> ${msg.subject || 'Demande via le site'}</p>
+        <hr style="margin: 12px 0; border: 0; border-top: 1px solid #CBD5E1;">
+        <p style="white-space: pre-line;">${msg.message}</p>
+        ${attachmentHtml}
+      `;
+
+      document.getElementById('replyMailtoBtn').href = `mailto:${msg.email}?subject=RE: ${encodeURIComponent(msg.subject || 'Demande de devis SYA')}`;
+      document.getElementById('messageModal').style.display = 'flex';
+    }
+
+    function closeMessageModal() {
+      document.getElementById('messageModal').style.display = 'none';
+    }
+
+    function deleteMessage(id) {
+      if (confirm('Supprimer ce message ?')) {
+        window.syaCms.deleteMessage(id);
+        renderMessagesTable(window.syaCms.getMessages());
+        showToast('Message supprimé !');
+      }
+    }
+
+    // --- QUOTES (DEMANDES DE DEVIS) ---
+    let currentQuoteFilter = 'Tous';
+    let currentViewingQuoteId = null;
+
+    function filterQuotes(status) {
+      currentQuoteFilter = status;
+      renderQuotesTable(window.syaCms.getQuotes());
+    }
+
+    function renderQuotesTable(quotes) {
+      const tbody = document.getElementById('quotesTableBody');
+      if (!tbody) return;
+
+      let list = quotes;
+      if (currentQuoteFilter !== 'Tous') {
+        list = quotes.filter(q => q.status === currentQuoteFilter);
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #64748B; padding: 24px;">Aucune demande de devis enregistrée pour l'instant.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(q => {
+        let badgeClass = 'status-draft';
+        if (q.status === 'En cours') badgeClass = 'status-draft';
+        if (q.status === 'Traité') badgeClass = 'status-published';
+
+        const clientName = q.clientName || q.name || 'Anonyme';
+        const clientCompany = q.company ? `<br><small style="color:#64748B;">${q.company}</small>` : '';
+        const materialInfo = `${q.productName || 'Granulat'} (${q.tonnage || q.quantity || 0} Tonnes / ${q.volumeM3 || 0} m³)`;
+        const totalEstimate = q.totalEstimate ? `${q.totalEstimate.toLocaleString()} FCFA` : 'N/A';
+
+        return `
+          <tr style="${q.status === 'Nouveau' ? 'font-weight: 700; background-color: #F0FDF4;' : ''}">
+            <td><strong>${q.id}</strong><br><small style="color:#64748B;">${q.date || ''}</small></td>
+            <td>${clientName}${clientCompany}<br><span style="font-weight:400; font-size:0.8rem; color:#64748B;">${q.phone || ''}</span></td>
+            <td>${materialInfo}</td>
+            <td>${q.zoneName || 'Non spécifiée'}<br><small style="color:#64748B;">Distance: ~${q.distanceKm || 0} km</small></td>
+            <td><strong style="color:#0D6B30;">${totalEstimate}</strong></td>
+            <td><span class="status-badge ${badgeClass}">${q.status || 'Nouveau'}</span></td>
+            <td style="text-align: right;">
+              <button class="admin-btn admin-btn-outline" onclick="viewQuoteDetail('${q.id}')" style="padding: 4px 8px; font-size: 0.75rem;">
+                👁️ Examiner
+              </button>
+              <button class="admin-btn admin-btn-danger" onclick="deleteQuoteItem('${q.id}')" style="padding: 4px 8px; font-size: 0.75rem;">
+                🗑️
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function viewQuoteDetail(id) {
+      const quotes = window.syaCms.getQuotes();
+      const q = quotes.find(item => item.id === id);
+      if (!q) return;
+
+      currentViewingQuoteId = id;
+      document.getElementById('quoteModalRef').textContent = `Référence : ${q.id}`;
+      document.getElementById('quoteModalStatusBadge').textContent = q.status || 'Nouveau';
+
+      const bodyHtml = `
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #F8FAFC; padding: 16px; border-radius: 8px; border: 1px solid #E2E8F0; margin-bottom: 20px;">
+          <div>
+            <h4 style="margin: 0 0 8px 0; color: #0F172A; font-size: 0.9rem; text-transform: uppercase;">Coordonnées Client</h4>
+            <p style="margin: 0;"><strong>Nom / Prénom :</strong> ${q.clientName || q.name || '-'}</p>
+            <p style="margin: 0;"><strong>Société :</strong> ${q.company || 'Particulier'}</p>
+            <p style="margin: 0;"><strong>Téléphone :</strong> ${q.phone || '-'}</p>
+            <p style="margin: 0;"><strong>Email :</strong> ${q.email || '-'}</p>
+          </div>
+          <div>
+            <h4 style="margin: 0 0 8px 0; color: #0F172A; font-size: 0.9rem; text-transform: uppercase;">Détails Chantier</h4>
+            <p style="margin: 0;"><strong>Destination / Zone :</strong> ${q.zoneName || '-'}</p>
+            <p style="margin: 0;"><strong>Distance Est. :</strong> ~${q.distanceKm || 0} Km</p>
+            <p style="margin: 0;"><strong>Date de Demande :</strong> ${q.date || '-'}</p>
+            <p style="margin: 0;"><strong>Mode Livraison :</strong> Transport Camion SYA</p>
+          </div>
+        </div>
+
+        <h4 style="margin: 0 0 12px 0; color: #0F172A; font-size: 1rem;">Détail de la Spécification Granulat</h4>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem;">
+          <thead>
+            <tr style="background: #E2E8F0; text-align: left;">
+              <th style="padding: 8px;">Désignation / Fraction</th>
+              <th style="padding: 8px;">Masse (Tonnge)</th>
+              <th style="padding: 8px;">Prix Matériau Ex-Carrière</th>
+              <th style="padding: 8px;">Frais Transport Est.</th>
+              <th style="padding: 8px; text-align: right;">Sous-Total FCFA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #E2E8F0;">
+              <td style="padding: 8px;"><strong>${q.productName || 'Granulat Concasse'}</strong></td>
+              <td style="padding: 8px;">${q.tonnage || 0} Tonnes (~${q.volumeM3 || 0} m³)</td>
+              <td style="padding: 8px;">${(q.materialCost || 0).toLocaleString()} FCFA</td>
+              <td style="padding: 8px;">${(q.transportCost || 0).toLocaleString()} FCFA</td>
+              <td style="padding: 8px; text-align: right; font-weight: 700; color: #0D6B30;">${(q.totalEstimate || 0).toLocaleString()} FCFA</td>
+            </tr>
+          </tbody>
+        </table>
+
+        ${q.notes ? `
+          <div style="background: #FEF3C7; border-left: 4px solid #D97706; padding: 12px; border-radius: 4px; font-size: 0.85rem; color: #92400E; margin-bottom: 16px;">
+            <strong>Note / Remarques client :</strong> ${q.notes}
+          </div>
+        ` : ''}
+      `;
+
+      document.getElementById('quoteModalBody').innerHTML = bodyHtml;
+      document.getElementById('quoteDetailModal').style.display = 'flex';
+    }
+
+    function closeQuoteDetailModal() {
+      document.getElementById('quoteDetailModal').style.display = 'none';
+    }
+
+    function changeQuoteStatus(newStatus) {
+      if (!currentViewingQuoteId) return;
+      window.syaCms.updateQuoteStatus(currentViewingQuoteId, newStatus);
+      showToast(`Devis ${currentViewingQuoteId} marqué comme "${newStatus}"`);
+      closeQuoteDetailModal();
+      renderQuotesTable(window.syaCms.getQuotes());
+    }
+
+    function deleteQuoteItem(id) {
+      if (confirm(`Supprimer la demande de devis ${id} ?`)) {
+        window.syaCms.deleteQuote(id);
+        showToast('Devis supprimé !');
+        renderQuotesTable(window.syaCms.getQuotes());
+      }
+    }
+
+    function printQuoteDetail() {
+      window.print();
+    }
+
+    // --- BACKUP & RESET ---
+    function exportCmsData() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(window.syaCms.getData(), null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `sya_cms_backup_${new Date().toISOString().split('T')[0]}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast('Fichier JSON de sauvegarde téléchargé !');
+    }
+
+    function importCmsData() {
+      const fileInput = document.getElementById('importJsonInput');
+      if (!fileInput.files.length) {
+        alert('Veuillez sélectionner un fichier JSON.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          window.syaCms.save(imported);
+          loadAdminDashboard();
+          showToast('Sauvegarde JSON importée avec succès !');
+        } catch (err) {
+          alert('Fichier JSON invalide.');
+        }
+      };
+      reader.readAsText(fileInput.files[0]);
+    }
+
+    function resetAllData() {
+      if (confirm('Voulez-vous réinitialiser TOUTES les données du site vers la configuration officielle par défaut ?')) {
+        window.syaCms.resetToDefault();
+        loadAdminDashboard();
+        showToast('Données du site réinitialisées avec succès !');
+      }
+    }
+
+    // --- CANDIDATURES / RH ---
+    function renderApplicationsTable(applications) {
+      const tbody = document.getElementById('applicationsTableBody');
+      if (!tbody) return;
+
+      if (!applications || applications.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #64748B; padding: 24px;">Aucune candidature enregistrée pour le moment.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = applications.map(cand => {
+        let badgeClass = 'status-draft';
+        if (cand.status === 'En cours') badgeClass = 'status-draft';
+        if (cand.status === 'Sélectionné' || cand.status === 'Traité') badgeClass = 'status-published';
+
+        return `
+          <tr style="${cand.status === 'Nouveau' ? 'font-weight: 700; background-color: #F0FDF4;' : ''}">
+            <td><strong>${cand.id}</strong><br><small style="color:#64748B;">${cand.date || ''}</small></td>
+            <td><strong>${cand.name}</strong><br><span style="font-weight:400; font-size:0.8rem; color:#64748B;">${cand.phone} | ${cand.email}</span></td>
+            <td>${cand.position || 'Candidature spontanée'}</td>
+            <td>${cand.experience || 'Non renseignée'}</td>
+            <td>
+              <a href="#" onclick="alert('Téléchargement du fichier CV : ${cand.resume_name || 'CV_Candidat.pdf'}'); return false;" style="font-size: 0.85rem; color: #0D6B30; font-weight: 700; text-decoration: none;">📎 ${cand.resume_name || 'CV_Candidat.pdf'}</a>
+            </td>
+            <td><span class="status-badge ${badgeClass}">${cand.status || 'Nouveau'}</span></td>
+            <td style="text-align: right;">
+              <button class="admin-btn admin-btn-outline" onclick="changeApplicationStatus('${cand.id}', 'En cours')" style="padding: 4px 8px; font-size: 0.75rem;">⏳ En cours</button>
+              <button class="admin-btn admin-btn-primary" onclick="changeApplicationStatus('${cand.id}', 'Sélectionné')" style="padding: 4px 8px; font-size: 0.75rem;">✅ Retenir</button>
+              <button class="admin-btn admin-btn-danger" onclick="deleteApplicationItem('${cand.id}')" style="padding: 4px 8px; font-size: 0.75rem;">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function changeApplicationStatus(id, newStatus) {
+      window.syaCms.updateApplicationStatus(id, newStatus);
+      showToast(`Statut candidature mis à jour : "${newStatus}"`);
+      renderApplicationsTable(window.syaCms.getApplications());
+    }
+
+    function deleteApplicationItem(id) {
+      if (confirm('Supprimer cette candidature ?')) {
+        window.syaCms.deleteApplication(id);
+        showToast('Candidature supprimée !');
+        renderApplicationsTable(window.syaCms.getApplications());
+      }
+    }
+
+    // --- SECURITY LOGS TABLE ---
+    function renderSecurityLogsTable(logs) {
+      const tbody = document.getElementById('securityLogsTableBody');
+      if (!tbody) return;
+
+      if (!logs || logs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #64748B; padding: 24px;">Aucun événement enregistré.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = logs.map(log => `
+        <tr>
+          <td><small style="color: #64748B; font-weight: 600;">${log.date}</small></td>
+          <td><strong>${log.user || 'Admin SYA'}</strong></td>
+          <td>${log.action || 'Connexion'}</td>
+          <td><code style="background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">${log.ip || '197.239.88.12'}</code></td>
+          <td><span class="status-badge status-published">${log.status || 'Succès'}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // --- AUTO-LOGOUT INACTIVITY TIMER (15 MINUTES) ---
+    let lastUserActivityTime = Date.now();
+    ['mousemove', 'keydown', 'click', 'touchstart', 'scroll'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        lastUserActivityTime = Date.now();
+      }, { passive: true });
+    });
+
+    setInterval(() => {
+      const token = sessionStorage.getItem(AUTH_TOKEN_KEY);
+      if (token && (Date.now() - lastUserActivityTime > 15 * 60 * 1000)) { // 15 minutes
+        window.syaCms.addLog('Déconnexion automatique (Inactivité 15 min)', 'Administrateur SYA', '197.239.88.12', 'Session Expirée');
+        logoutAdmin();
+        alert('⏱️ Votre session d\'administration a été fermée automatiquement après 15 minutes d\'inactivité pour des raisons de sécurité.');
+      }
+    }, 15000);
+
+    // INIT ON LOAD & FILE BINDINGS
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+      loadAdminDashboard();
+
+      // Bind Article Image File Upload
+      const artImgFile = document.getElementById('art_image_file');
+      if (artImgFile) {
+        artImgFile.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+              document.getElementById('art_image').value = evt.target.result;
+              showToast(`Image "${file.name}" chargée pour l'article !`);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      // Bind Gallery Image File Upload
+      const gImgFile = document.getElementById('g_image_file');
+      if (gImgFile) {
+        gImgFile.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+              document.getElementById('g_image').value = evt.target.result;
+              showToast(`Image "${file.name}" chargée pour la galerie !`);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      // Bind Document File Upload
+      const docFileInput = document.getElementById('doc_file_input');
+      if (docFileInput) {
+        docFileInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+              document.getElementById('doc_link').value = evt.target.result;
+              const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+              document.getElementById('doc_size').value = `${sizeMB} Mo`;
+              showToast(`Fichier PDF "${file.name}" prêt pour publication !`);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

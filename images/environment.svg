@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <!-- Sky -->
+  <rect width="800" height="200" fill="#BAE6FD"/>
+  <circle cx="680" cy="70" r="45" fill="#FDE047" opacity="0.8"/>
+  <!-- Rehabilitated Lake -->
+  <ellipse cx="400" cy="310" rx="360" ry="110" fill="#0284C7"/>
+  <ellipse cx="400" cy="305" rx="320" ry="90" fill="#38BDF8" opacity="0.7"/>
+  <!-- Surrounding Lush Green Forests / Reforestation Trees -->
+  <path d="M 0 250 Q 80 160 180 230 Q 280 150 380 220 Q 480 140 580 230 Q 680 150 800 240 L 800 450 L 0 450 Z" fill="#15803D"/>
+  <path d="M -20 280 Q 60 200 160 270 Q 260 190 360 260 Q 460 180 560 260 Q 660 180 820 280 L 820 450 L -20 450 Z" fill="#166534"/>
+  <!-- Reclaimed Lake Center -->
+  <ellipse cx="400" cy="320" rx="260" ry="60" fill="#0EA5E9"/>
+  <!-- Birds / Nature -->
+  <path d="M 200 80 Q 210 70 220 80 Q 230 70 240 80" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <path d="M 250 95 Q 258 88 266 95 Q 274 88 282 95" fill="none" stroke="#1E293B" stroke-width="2"/>
+</svg>

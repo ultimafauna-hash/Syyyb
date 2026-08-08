@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <rect width="600" height="400" fill="#1E293B"/>
+  <rect width="600" height="150" fill="#94A3B8"/>
+  <!-- Crusher/Processing Plant Structure -->
+  <polygon points="100,350 250,120 400,350" fill="#475569"/>
+  <!-- Conveyor Belts -->
+  <line x1="50" y1="320" x2="300" y2="180" stroke="#F5B800" stroke-width="12"/>
+  <line x1="280" y1="180" x2="520" y2="300" stroke="#0D6B30" stroke-width="12"/>
+  <!-- Stockpiles of crushed stone -->
+  <path d="M 380 400 Q 480 260 580 400 Z" fill="#64748B"/>
+  <path d="M 20 400 Q 110 280 200 400 Z" fill="#64748B"/>
+  <text x="30" y="370" font-family="'Montserrat', sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">TRAITEMENT &amp; PRODUCTION</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <!-- Lab Environment Background -->
+  <rect width="600" height="400" fill="#F1F5F9"/>
+  <rect x="0" y="0" width="600" height="220" fill="#E2E8F0"/>
+  <!-- Laboratory Bench -->
+  <rect x="0" y="220" width="600" height="180" fill="#0F172A"/>
+  <!-- Lab Equipment / Microscopes / Scales -->
+  <rect x="80" y="140" width="100" height="120" rx="6" fill="#334155"/>
+  <rect x="100" y="160" width="60" height="40" fill="#38BDF8"/>
+  <path d="M 300 120 L 320 220 L 260 220 Z" fill="#94A3B8"/>
+  <circle cx="290" cy="110" r="25" fill="#0D6B30"/>
+  <!-- Quality Engineer Avatar -->
+  <g transform="translate(420, 100)">
+    <circle cx="50" cy="40" r="28" fill="#FDBA74"/>
+    <path d="M 20 28 Q 50 5 80 28 L 85 45 L 15 45 Z" fill="#F5B800"/> <!-- Safety Helmet -->
+    <path d="M 10 75 L 90 75 L 100 180 L 0 180 Z" fill="#0D6B30"/> <!-- Vest -->
+    <rect x="30" y="90" width="40" height="90" fill="#F5B800"/>
+  </g>
+  <text x="30" y="370" font-family="'Montserrat', sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">CONTRÔLE QUALITÉ</text>
+</svg>

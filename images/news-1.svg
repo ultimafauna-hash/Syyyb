@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" width="100%" height="100%">
+  <rect width="600" height="350" fill="#15803D"/>
+  <rect width="600" height="180" fill="#22C55E" opacity="0.3"/>
+  <!-- Safety Personnel standing together -->
+  <g transform="translate(100, 60)">
+    <!-- Person 1 -->
+    <circle cx="80" cy="50" r="22" fill="#FDBA74"/>
+    <path d="M 55 38 Q 80 18 105 38 L 110 52 L 50 52 Z" fill="#F5B800"/> <!-- Hardhat -->
+    <path d="M 45 80 L 115 80 L 125 180 L 35 180 Z" fill="#0D6B30"/>
+    <rect x="60" y="90" width="40" height="90" fill="#F5B800"/>
+    
+    <!-- Person 2 Center -->
+    <circle cx="200" cy="45" r="22" fill="#FDBA74"/>
+    <path d="M 175 33 Q 200 13 225 33 L 230 47 L 170 47 Z" fill="#F5B800"/>
+    <path d="M 165 75 L 235 75 L 245 180 L 155 180 Z" fill="#0D6B30"/>
+    <rect x="180" y="85" width="40" height="95" fill="#F5B800"/>
+
+    <!-- Person 3 -->
+    <circle cx="320" cy="50" r="22" fill="#FDBA74"/>
+    <path d="M 295 38 Q 320 18 345 38 L 350 52 L 290 52 Z" fill="#F5B800"/>
+    <path d="M 285 80 L 355 80 L 365 180 L 275 180 Z" fill="#0D6B30"/>
+    <rect x="300" y="90" width="40" height="90" fill="#F5B800"/>
+  </g>
+</svg>

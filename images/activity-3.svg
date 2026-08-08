@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <!-- Sky -->
+  <rect width="600" height="400" fill="#E2E8F0"/>
+  <!-- Aggregate Mounds -->
+  <path d="M -50 400 Q 120 180 280 400 Z" fill="#94A3B8"/>
+  <path d="M 180 400 Q 350 140 520 400 Z" fill="#D97706"/>
+  <path d="M 380 400 Q 500 220 620 400 Z" fill="#64748B"/>
+  <!-- Loader Truck in foreground -->
+  <g transform="translate(260, 230) scale(0.7)">
+    <rect x="0" y="80" width="160" height="50" fill="#222"/>
+    <circle cx="30" cy="130" r="28" fill="#111" stroke="#F5B800" stroke-width="6"/>
+    <circle cx="130" cy="130" r="28" fill="#111" stroke="#F5B800" stroke-width="6"/>
+    <polygon points="110,20 170,20 180,80 110,80" fill="#F5B800"/>
+    <rect x="120" y="30" width="35" height="25" fill="#1E293B"/>
+    <polygon points="-40,40 10,60 10,120 -30,120" fill="#F5B800"/>
+  </g>
+  <text x="30" y="370" font-family="'Montserrat', sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">FOURNITURE DE MATÉRIAUX</text>
+</svg>

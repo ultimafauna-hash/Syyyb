@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pages/admin.html
+
+Sitemap: https://syaminecarriere.com/sitemap.xml
+

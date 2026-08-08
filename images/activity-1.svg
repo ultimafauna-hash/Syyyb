@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <rect width="600" height="400" fill="#2E3A23"/>
+  <!-- Sky -->
+  <rect width="600" height="160" fill="#BCE0FD"/>
+  <!-- Quarry Pit & Excavator -->
+  <polygon points="0,160 600,120 600,400 0,400" fill="#9C6B30"/>
+  <polygon points="0,220 600,180 600,400 0,400" fill="#B88646"/>
+  <polygon points="0,290 600,260 600,400 0,400" fill="#805624"/>
+  <!-- Heavy Excavator -->
+  <g transform="translate(180, 130) scale(0.8)">
+    <rect x="100" y="160" width="140" height="35" rx="10" fill="#222"/>
+    <rect x="120" y="110" width="90" height="55" rx="6" fill="#F5B800"/>
+    <rect x="160" y="118" width="40" height="30" fill="#1E293B"/>
+    <path d="M 150 120 L 70 40 L -10 90" fill="none" stroke="#F5B800" stroke-width="16" stroke-linecap="round"/>
+    <path d="M -10 90 L -30 120 L 0 140 Z" fill="#222"/>
+  </g>
+  <text x="30" y="370" font-family="'Montserrat', sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">EXTRACTION MINIÈRE</text>
+</svg>

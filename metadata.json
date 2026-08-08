@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix SYA MINE \u0026 CARRIÈRE",
+  "description": "Site officiel de SYA MINE \u0026 CARRIÈRE - Entreprise d\u0027extraction minière et production de matériaux de carrière au Burkina Faso.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
